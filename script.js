@@ -166,4 +166,25 @@ document.addEventListener('click', function(event) {
     if (contact && menu && !contact.contains(event.target)) {
         menu.classList.remove('active');
     }
+// ===== ОБРАБОТКА ФОРМЫ "ЕСТЬ ВОПРОС" =====
+const questionForm = document.getElementById('questionForm');
+if (questionForm) {
+    questionForm.addEventListener('submit', function(e) {
+        // Разрешаем стандартную отправку формы на FormSubmit
+        // Валидацию делает браузер через атрибуты required
+        if (!questionForm.checkValidity()) {
+            e.preventDefault();
+            questionForm.reportValidity();
+            return;
+        }
+
+        // Меняем текст кнопки на время отправки
+        const submitBtn = questionForm.querySelector('button[type="submit"]');
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Отправка...';
+        }
+        // Форма отправится сама через action
+    });
+}
 });

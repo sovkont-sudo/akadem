@@ -615,7 +615,7 @@
         <h2 class="register__title">Записаться на курс</h2>
         <p class="register__subtitle">Заполните форму, и мы свяжемся с вами</p>
         <p class="register__notice">⚠️ <strong>Места ограничены.</strong> Для качественной обратной связи по ДЗ/тестам количество участников ограничено.</p>
-        <p class="register__notice register__notice--info">ℹ️ <strong>Оплата только для юридических лиц, ИП и самозанятых.</strong> Физические лица не принимаются.</p>
+        <p class="register__notice register__notice--info">ℹ️ <strong>Оплата только от юр.лиц, ИП и самозанятых.</strong> Оплата от физ.лиц не принимаются.</p>
 
         <form class="register__form" id="registrationForm" action="https://formsubmit.co/mars265@mail.ru" method="POST" novalidate>
 
@@ -756,38 +756,42 @@
         </div>
     </section>
 <!-- Секция "Задать вопрос" -->
-<section class="question section">
+<section id="contact" class="contact">
     <div class="container">
-        <h2 class="section__title">Есть вопрос?</h2>
-        <p class="section__subtitle">Напишите нам. Это ни к чему вас не обязывает.</p>
-        
-        <div class="question__wrapper">
-            <form class="question__form" action="https://formsubmit.co/mars265@mail.ru" method="POST">
-                <input type="hidden" name="_subject" value="Новый вопрос с сайта TransLex">
-                <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_template" value="table">
-                
-                <div class="form__group">
-                    <label class="form__label" for="q_name">Ваше имя *</label>
-                    <input type="text" id="q_name" name="Имя" class="form__input" required placeholder="Иван">
-                </div>
-                
-                <div class="form__group">
-                    <label class="form__label" for="q_contact">Email</label>
-                    <input type="text" id="q_contact" name="Контакт" class="form__input" required placeholder="mail@example.ru или +7...">
-                </div>
-                
-                <div class="form__group">
-                    <label class="form__label" for="q_text">Ваш вопрос *</label>
-                    <textarea id="q_text" name="Вопрос" class="form__textarea" required placeholder="Напишите, что вас интересует..." rows="5"></textarea>
-                </div>
-                
-                <button type="submit" class="btn btn--large btn--full">Отправить вопрос</button>
-                <p class="form__note">🔒 Нажимая кнопку, вы соглашаетесь с <a href="privacy.html" class="form__link">политикой конфиденциальности</a></p>
-            </form>
-        </div>
+        <h2 class="contact__title">Есть вопрос?</h2>
+        <p class="contact__subtitle">Напишите нам. Это ни к чему вас не обязывает.</p>
+
+        <form class="contact-form" id="questionForm" action="https://formsubmit.co/mars265@mail.ru" method="POST" novalidate>
+
+            <!-- Настройки FormSubmit -->
+            <input type="hidden" name="_subject" value="Новый вопрос с сайта TransLex">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="text" name="_honey" style="display:none">
+
+            <div class="form__group">
+                <label>Ваше имя *</label>
+                <input type="text" name="name" placeholder="Как к вам обращаться" required>
+            </div>
+
+            <div class="form__group">
+                <label>Email *</label>
+                <input type="email" name="email" placeholder="your@email.ru" required>
+            </div>
+
+            <div class="form__group">
+                <label>Ваш вопрос *</label>
+                <textarea name="message" rows="5" placeholder="Опишите ваш вопрос..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--primary">Отправить вопрос</button>
+
+            <p class="form__note">🔒 Нажимая кнопку, вы соглашаетесь с <a href="privacy.html">политикой конфиденциальности</a></p>
+        </form>
     </div>
 </section>
+
+
     <!-- CTA Section -->
     <section class="cta section">
         <div class="container">
