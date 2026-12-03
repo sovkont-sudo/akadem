@@ -76,82 +76,58 @@ function selectTariff(tariff) {
 }
 
 // ===== ОБРАБОТКА ФОРМЫ =====
+// ===== ОБРАБОТКА ФОРМЫ =====
 const form = document.getElementById('registrationForm');
 if (form) {
-    form.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        
-        const formData = new FormData(form);
-        const data = Object.fromEntries(formData.entries());
-        
-        // Валидация
-        if (!data.name || !data.email || !data.phone) {
-            alert('Пожалуйста, заполните все обязательные поля');
-            return;
-        }
-        
-        if (!data.agreement) {
-            alert('Необходимо согласие на обработку персональных данных');
-            return;
-        }
-        
-        // Блокируем кнопку
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const originalText = submitBtn.textContent;
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Обработка...';
-        
-        try {
-            // === ИНТЕГРАЦИЯ С ПЛАТЕЖНОЙ СИСТЕМОЙ ===
-            // Здесь подключается ЮKassa / Robokassa / Tilda Payments
-            // Пример для ЮKassa (нужен бэкенд):
-            
-            /*
-            const response = await fetch('/api/create-payment', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    name: data.name,
-                    email: data.email,
-                    phone: data.phone,
-                    company: data.company,
-                    tariff: data.tariff,
-                    amount: getTariffPrice(data.tariff)
-                })
-            });
-            const paymentData = await response.json();
-            // Перенаправление на страницу оплаты
-            window.location.href = paymentData.confirmation_url;
-            */
-            
-            // === ДЕМО-РЕЖИМ (без реального платежа) ===
-            await new Promise(resolve => setTimeout(resolve, 1500));
-            
-            alert(`✅ Спасибо, ${data.name}!\n\nВаша заявка принята.\nТариф: ${getTariffName(data.tariff)}\n\nМы свяжемся с вами в течение 24 часов.\n\n(Это демо-режим. Для реальной оплаты подключите платежный шлюз)`);
-            form.reset();
-document.querySelector('input[name="tariff"][value="vip"]').checked = true;
-        } catch (error) {
-            console.error('Ошибка:', error);
-            alert('Произошла ошибка. Пожалуйста, попробуйте позже или свяжитесь с нами по телефону.');
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.textContent = originalText;
-        }
-    });
+
+    // Кнопка "Записаться" — стандартная отправка формы
+    const btnRegister = document.getElementById('btnRegister');
+    if (btnRegister) {
+        btnRegister.addEventListener('click', function(e) {
+            // Сбрасываем тему на стандартную (на случай если ранее меняли)
+            const subjectField = document.getElementById('formSubject');
+            if (subjectField) {
+                subjectField.value = 'Новая заявка на курс «Транспортный юрист»';
+            }
+            // Форма отправится сама через action формы
+        });
+    }
+
+    // Кнопка "Выписать счёт на оплату"
+    const btnInvoice = document.getElementById('btnInvoice');
+    if (btnInvoice) {
+        btnInvoice.addEventListener('click', function() {
+            // Валидация перед отправкой
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            // Меняем тему письма, чтобы вы сразу видели — это запрос счёта
+            const subjectField = document.getElementById('formSubject');
+            if (subjectField) {
+                subjectField.value = '📄 ЗАПРОС СЧЁТА НА ОПЛАТУ — курс «Транспортный юрист»';
+            }
+
+            // Отправляем форму
+            form.submit();
+        });
+    }
 }
 
 // ===== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ =====
 function getTariffPrice(tariff) {
     const prices = {
-        'standard': 25000,
-        'vip': 32000
+        'standard': 28000,
+        'vip': 33000
     };
     return prices[tariff] || 0;
-}     
+}
+
 function getTariffName(tariff) {
     const names = {
-        'standard': 'Стандарт — 25 000 ₽',
-        'vip': 'VIP — 32 000 ₽'
+        'standard': 'Стандарт — 28 000 ₽',
+        'vip': 'VIP — 33 000 ₽'
     };
     return names[tariff] || 'Не выбран';
 }
@@ -161,7 +137,6 @@ const observerOptions = {
     threshold: 0.1,
     rootMargin: '0px 0px -50px 0px'
 };
-
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -177,6 +152,7 @@ document.querySelectorAll('.benefits__card, .audience__card, .program__module, .
     el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
     observer.observe(el);
 });
+
 // Плавающее меню связи
 function toggleFloatingMenu() {
     const menu = document.querySelector('.floating-contact__menu');

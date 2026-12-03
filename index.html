@@ -610,70 +610,94 @@
     </section>
 
     <!-- Registration Form -->
-    <section id="register" class="registration section">
-        <div class="container">
-            <div class="registration__wrapper">
-                <h2 class="section__title">Записаться на курс</h2>
-                <p class="section__subtitle">Заполните форму, и мы свяжемся с вами</p>
-                
-                <!-- Примечание об ограничении мест -->
-                <div class="registration__notice">
-                    <span class="registration__notice-icon">⚠️</span>
-                    <p class="registration__notice-text">
-                        <strong>Места ограничены.</strong> Для качественной обратной связи по ДЗ/тестам, количество участников ограничено.
-                    </p>
-                </div>
-                
-                <form class="registration__form" id="registrationForm">
-                    <div class="form__group">
-                        <label class="form__label" for="name">Ваше имя *</label>
-                        <input type="text" id="name" name="name" class="form__input" required placeholder="Иван Иванов">
-                    </div>
-                    
-                    <div class="form__group">
-                        <label class="form__label" for="email">Email *</label>
-                        <input type="email" id="email" name="email" class="form__input" required placeholder="example@mail.ru">
-                    </div>
-                    
-                    <div class="form__group">
-                        <label class="form__label" for="phone">Телефон *</label>
-                        <input type="tel" id="phone" name="phone" class="form__input" required placeholder="+7 (999) 999-99-99">
-                    </div>
-                    
-                    <div class="form__group">
-                        <label class="form__label" for="company">Название компании</label>
-                        <input type="text" id="company" name="company" class="form__input" placeholder="ООО ТрансЛогистик">
-                    </div>
-                    
-                    <div class="form__group">
-                        <label class="form__label">Выбранный тариф *</label>
-                        <div class="form__radio-group">
-                            <label class="form__radio">
-                                <input type="radio" name="tariff" value="standard" required>
-                                <span class="form__radio-text">Стандарт — 28 000 ₽</span>
-                            </label>
-                            <label class="form__radio">
-                                <input type="radio" name="tariff" value="vip" checked>
-                                <span class="form__radio-text">VIP — 33 000 ₽</span>
-                            </label>
-                        </div>
-                    </div>
-                    
-                    <div class="form__group">
-                        <label class="form__checkbox">
-                            <input type="checkbox" name="agreement" required>
-                            <span class="form__checkbox-text">Я согласен с <a href="#" class="form__link">условиями обработки персональных данных</a> *</span>
-                        </label>
-                    </div>
-                    
-                    <button type="submit" class="btn btn--large btn--full">Записаться и оплатить</button>
-                    
-                    <p class="form__note">🔒 Ваши данные защищены. Мы не передаем их третьим лицам.</p>
-                </form>
-            </div>
-        </div>
-    </section>
+<section id="register" class="register">
+    <div class="container">
+        <h2 class="register__title">Записаться на курс</h2>
+        <p class="register__subtitle">Заполните форму, и мы свяжемся с вами</p>
+        <p class="register__notice">⚠️ <strong>Места ограничены.</strong> Для качественной обратной связи по ДЗ/тестам количество участников ограничено.</p>
+        <p class="register__notice register__notice--info">ℹ️ <strong>Оплата только для юридических лиц, ИП и самозанятых.</strong> Физические лица не принимаются.</p>
 
+        <form class="register__form" id="registrationForm" action="https://formsubmit.co/mars265@mail.ru" method="POST" novalidate>
+
+            <!-- Настройки FormSubmit -->
+            <input type="hidden" name="_subject" id="formSubject" value="Новая заявка на курс «Транспортный юрист»">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="text" name="_honey" style="display:none">
+
+            <div class="form__row">
+                <div class="form__group">
+                    <label>Тип плательщика *</label>
+                    <select name="payer_type" required>
+                        <option value="">— Выберите тип —</option>
+                        <option value="Юридическое лицо (ООО/АО)">Юридическое лицо (ООО, АО)</option>
+                        <option value="ИП">Индивидуальный предприниматель (ИП)</option>
+                        <option value="Самозанятый">Самозанятый</option>
+                    </select>
+                </div>
+                <div class="form__group">
+                    <label>Название компании / ФИО *</label>
+                    <input type="text" name="company" placeholder="ООО «Ромашка» или ИП Иванов И.И." required>
+                </div>
+            </div>
+
+            <div class="form__row">
+                <div class="form__group">
+                    <label>ИНН *</label>
+                    <input type="text" name="inn" placeholder="10 или 12 цифр" pattern="[0-9]{10,12}" required>
+                </div>
+                <div class="form__group">
+                    <label>Контактное лицо *</label>
+                    <input type="text" name="contact_name" placeholder="Иванов Иван Иванович" required>
+                </div>
+            </div>
+
+            <div class="form__row">
+                <div class="form__group">
+                    <label>Email для счёта *</label>
+                    <input type="email" name="email" placeholder="billing@company.ru" required>
+                </div>
+                <div class="form__group">
+                    <label>Телефон *</label>
+                    <input type="tel" name="phone" id="phone" placeholder="+7 (___) ___-__-__" required>
+                </div>
+            </div>
+
+            <div class="form__group form__group--full">
+                <label>Юридический адрес</label>
+                <input type="text" name="address" placeholder="Город, улица, дом, офис">
+            </div>
+
+            <div class="form__group form__group--full">
+                <label>Выбранный тариф *</label>
+                <div class="form__radio-group">
+                    <label class="form__radio">
+                        <input type="radio" name="tariff" value="Стандарт — 28 000 ₽" required>
+                        <span>Стандарт — 28 000 ₽</span>
+                    </label>
+                    <label class="form__radio">
+                        <input type="radio" name="tariff" value="VIP — 33 000 ₽" checked>
+                        <span>VIP — 33 000 ₽</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form__group form__group--full">
+                <label class="form__checkbox">
+                    <input type="checkbox" name="agreement" required>
+                    <span>Я согласен с <a href="privacy.html">условиями обработки персональных данных</a> *</span>
+                </label>
+            </div>
+
+            <div class="form__buttons">
+                <button type="submit" class="btn btn--primary" id="btnRegister">Записаться на курс</button>
+                <button type="button" class="btn btn--outline" id="btnInvoice">📄 Выписать счёт на оплату</button>
+            </div>
+
+            <p class="form__note">🔒 Ваши данные защищены. Мы не передаём их третьим лицам.</p>
+        </form>
+    </div>
+</section>
     <!-- FAQ Section -->
     <section id="faq" class="faq section section--light">
         <div class="container">

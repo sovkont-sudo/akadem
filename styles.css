@@ -143,7 +143,7 @@ body {
     gap: 24px;
 }
 
-.header__logo, 
+.header__logo,
 .footer__logo {
     display: flex;
     flex-direction: column;
@@ -202,7 +202,7 @@ body {
     transform: scale(1.15) rotate(3deg);
 }
 
-/* ===== HERO - НОВАЯ КОНЦЕПЦИЯ ===== */
+/* ===== HERO ===== */
 .hero {
     background: var(--color-white);
     min-height: 100vh;
@@ -638,7 +638,7 @@ body {
     position: relative;
     overflow: hidden;
 }
-/* ===== ГЛАВНЫЙ БОНУС (СВЕТЛЫЙ, ПРОФЕССИОНАЛЬНЫЙ) ===== */
+
 .bonus__main-header {
     display: flex;
     align-items: center;
@@ -773,6 +773,7 @@ body {
     font-style: normal;
     font-weight: 700;
 }
+
 /* ===== COMPARISON ===== */
 .comparison__grid {
     display: grid;
@@ -1207,214 +1208,6 @@ body {
     font-size: 14px;
 }
 
-/* ===== RESPONSIVE ===== */
-@media (max-width: 968px) {
-    .hero__split {
-        grid-template-columns: 1fr;
-    }
-    
-    .hero__left {
-        padding: 60px 40px;
-    }
-    
-    .hero__title {
-        font-size: 36px;
-    }
-    
-    .hero__right {
-        height: 400px;
-    }
-    
-    .section__title {
-        font-size: 32px;
-    }
-    
-    .author__content {
-        flex-direction: column;
-        text-align: center;
-    }
-    
-    .author__photo {
-        width: 250px;
-        margin: 0 auto;
-    }
-    
-    .comparison__grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .footer__content {
-        grid-template-columns: 1fr;
-        gap: 32px;
-    }
-    
-    .header__nav {
-        display: none;
-    }
-    
-    .tariff__card--popular {
-        transform: scale(1);
-    }
-    
-    .bonus__total-value {
-        font-size: 44px;
-    }
-.bonus__main {
-    padding: 36px 28px;
-}
-
-.bonus__main-title {
-    font-size: 22px;
-}
-
-.bonus__main-header {
-    flex-direction: column;
-    text-align: center;
-    gap: 20px;
-}
-
-.bonus__main-badge-img {
-    width: 120px;
-    height: 120px;
-}
-    .learning-steps {
-        flex-direction: column;
-        align-items: stretch;
-    }
-    
-    .learning-step__arrow {
-        display: none;
-    }
-    
-    .learning-step {
-        min-width: 100%;
-    }
-}
-
-@media (max-width: 640px) {
-    .section {
-        padding: 60px 0;
-    }
-    
-    .hero__left {
-        padding: 40px 20px;
-    }
-    
-    .hero__title {
-        font-size: 28px;
-    }
-    
-    .hero__subtitle {
-        font-size: 18px;
-    }
-    
-    .hero__buttons {
-        flex-direction: column;
-    }
-    
-    .hero__features {
-        flex-direction: column;
-        gap: 16px;
-    }
-    
-    .hero__right {
-        height: 300px;
-    }
-    
-    .section__title {
-        font-size: 26px;
-    }
-    
-    .section__subtitle {
-        font-size: 16px;
-    }
-    
-    .registration__wrapper {
-        padding: 32px 20px;
-    }
-    
-    .registration__notice {
-        padding: 14px 16px;
-        margin-bottom: 24px;
-    }
-    
-    .registration__notice-text {
-        font-size: 13px;
-    }
-    
-    .problem-cards__grid {
-        grid-template-columns: 1fr;
-    }
-    
-    .cta__title {
-        font-size: 28px;
-    }
-    
-    .logo-svg {
-        height: 34px;
-    }
-    
-    .logo-svg--footer {
-        height: 38px;
-    }
-    
-    .logo-slogan {
-        font-size: 9px;
-    }
-.bonus__main {
-    padding: 28px 20px;
-}
-
-.bonus__main-title {
-    font-size: 20px;
-}
-
-.bonus__main-intro {
-    font-size: 15px;
-}
-
-.bonus__main-subtitle {
-    font-size: 16px;
-}
-
-.bonus__main-list li {
-    font-size: 15px;
-    gap: 12px;
-    padding: 12px 0;
-}
-
-.bonus__main-list-icon {
-    width: 24px;
-    height: 24px;
-    font-size: 12px;
-}
-
-.bonus__main-note {
-    font-size: 13px;
-    padding: 16px 18px;
-}
-    .learning-step {
-        padding: 20px 16px;
-    }
-    
-    .learning-step__number {
-        width: 40px;
-        height: 40px;
-        font-size: 18px;
-    }
-    
-    .learning-step__title {
-        font-size: 15px;
-    }
-    
-    .learning-step__desc {
-        font-size: 13px;
-    }
-    
-    .learning-feature {
-        padding: 24px 20px;
-    }
-}
 /* ===== СЕКЦИЯ "ЗАДАТЬ ВОПРОС" ===== */
 .question {
     background: var(--color-white);
@@ -1503,7 +1296,6 @@ body {
     transform: translateY(-2px);
 }
 
-/* Форма вопроса */
 .question__form {
     background: var(--color-white);
     padding: 36px 32px;
@@ -1611,38 +1403,365 @@ body {
     font-size: 18px;
 }
 
-/* ===== АДАПТИВНОСТЬ ===== */
+/* ============================================================
+   ===== НОВЫЕ СТИЛИ: ФОРМА ЗАПИСИ (юр.лица, ИП, самозанятые)
+   ============================================================ */
+
+/* Уведомление об ограничении оплаты для физлиц */
+.registration__notice--info,
+.register__notice--info {
+    background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+    border-left-color: var(--color-primary);
+}
+
+.registration__notice--info strong,
+.register__notice--info strong {
+    color: var(--color-primary);
+}
+
+/* Простой вариант уведомления (если используется класс register__notice) */
+.register__notice {
+    background: linear-gradient(135deg, #FFFBF5 0%, #FFF4E6 100%);
+    padding: 16px 20px;
+    border-radius: var(--radius-sm);
+    border-left: 4px solid var(--color-accent);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* Сетка полей в две колонки */
+.form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form__row .form__group {
+    margin-bottom: 24px;
+}
+
+.form__group--full {
+    grid-column: 1 / -1;
+}
+
+/* Поля, селекты и инпуты без класса form__input — стилизуем автоматически */
+.form__group input[type="text"],
+.form__group input[type="email"],
+.form__group input[type="tel"],
+.form__group select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #E5E7EB;
+    border-radius: var(--radius-sm);
+    font-size: 16px;
+    font-family: inherit;
+    background: var(--color-white);
+    color: var(--color-text);
+    transition: var(--transition);
+}
+
+.form__group input:focus,
+.form__group select:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+.form__group select {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 44px;
+}
+
+/* Подсветка выбранного тарифа в radio (поддержка span без класса) */
+.form__radio input[type="radio"]:checked + span {
+    font-weight: 700;
+    color: var(--color-accent);
+}
+
+/* Блок двух кнопок */
+.form__buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+    margin-bottom: 8px;
+}
+
+.form__buttons .btn {
+    flex: 1;
+    min-width: 220px;
+}
+
+/* Кнопка "Выписать счёт" — контурная */
+.btn--outline {
+    background: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+}
+
+.btn--outline:hover {
+    background: var(--color-primary);
+    color: var(--color-white);
+    box-shadow: var(--shadow-md);
+}
+
+/* ===== RESPONSIVE ===== */
 @media (max-width: 968px) {
+    .hero__split {
+        grid-template-columns: 1fr;
+    }
+
+    .hero__left {
+        padding: 60px 40px;
+    }
+
+    .hero__title {
+        font-size: 36px;
+    }
+
+    .hero__right {
+        height: 400px;
+    }
+
+    .section__title {
+        font-size: 32px;
+    }
+
+    .author__content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .author__photo {
+        width: 250px;
+        margin: 0 auto;
+    }
+
+    .comparison__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer__content {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .header__nav {
+        display: none;
+    }
+
+    .tariff__card--popular {
+        transform: scale(1);
+    }
+
+    .bonus__main {
+        padding: 36px 28px;
+    }
+
+    .bonus__main-title {
+        font-size: 22px;
+    }
+
+    .bonus__main-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .bonus__main-badge-img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .learning-steps {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .learning-step__arrow {
+        display: none;
+    }
+
+    .learning-step {
+        min-width: 100%;
+    }
+
     .question__wrapper {
         grid-template-columns: 1fr;
         gap: 32px;
     }
+
+    /* Поля формы в одну колонку */
+    .form__row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
 }
 
 @media (max-width: 640px) {
+    .section {
+        padding: 60px 0;
+    }
+
+    .hero__left {
+        padding: 40px 20px;
+    }
+
+    .hero__title {
+        font-size: 28px;
+    }
+
+    .hero__subtitle {
+        font-size: 18px;
+    }
+
+    .hero__buttons {
+        flex-direction: column;
+    }
+
+    .hero__features {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .hero__right {
+        height: 300px;
+    }
+
+    .section__title {
+        font-size: 26px;
+    }
+
+    .section__subtitle {
+        font-size: 16px;
+    }
+
+    .registration__wrapper {
+        padding: 32px 20px;
+    }
+
+    .registration__notice {
+        padding: 14px 16px;
+        margin-bottom: 24px;
+    }
+
+    .registration__notice-text {
+        font-size: 13px;
+    }
+
+    .problem-cards__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cta__title {
+        font-size: 28px;
+    }
+
+    .logo-svg {
+        height: 34px;
+    }
+
+    .logo-svg--footer {
+        height: 38px;
+    }
+
+    .logo-slogan {
+        font-size: 9px;
+    }
+
+    .bonus__main {
+        padding: 28px 20px;
+    }
+
+    .bonus__main-title {
+        font-size: 20px;
+    }
+
+    .bonus__main-intro {
+        font-size: 15px;
+    }
+
+    .bonus__main-subtitle {
+        font-size: 16px;
+    }
+
+    .bonus__main-list li {
+        font-size: 15px;
+        gap: 12px;
+        padding: 12px 0;
+    }
+
+    .bonus__main-list-icon {
+        width: 24px;
+        height: 24px;
+        font-size: 12px;
+    }
+
+    .bonus__main-note {
+        font-size: 13px;
+        padding: 16px 18px;
+    }
+
+    .learning-step {
+        padding: 20px 16px;
+    }
+
+    .learning-step__number {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .learning-step__title {
+        font-size: 15px;
+    }
+
+    .learning-step__desc {
+        font-size: 13px;
+    }
+
+    .learning-feature {
+        padding: 24px 20px;
+    }
+
     .question__info,
     .question__form {
         padding: 24px 20px;
     }
-    
+
     .question__info-title {
         font-size: 18px;
     }
-    
+
     .floating-contact {
         bottom: 16px;
         right: 16px;
     }
-    
+
     .floating-contact__toggle {
         width: 52px;
         height: 52px;
         font-size: 22px;
     }
-    
+
     .floating-contact__item {
         width: 44px;
         height: 44px;
         font-size: 12px;
+    }
+
+    /* Кнопки формы на всю ширину в столбик */
+    .form__buttons {
+        flex-direction: column;
+    }
+
+    .form__buttons .btn {
+        width: 100%;
+        min-width: 0;
     }
 }
